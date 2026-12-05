@@ -220,3 +220,15 @@ $$;
 create trigger al_crear_usuario
   after insert on auth.users
   for each row execute function public.crear_datos_iniciales();
+
+-- =====================================================================
+-- Permisos de la API (Data API). Los proyectos nuevos de Supabase ya no
+-- los conceden solos: solo usuarios con sesion iniciada pueden usar las
+-- tablas, y el RLS de arriba limita cada fila a su dueño.
+-- =====================================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.cuentas, public.categorias, public.movimientos,
+  public.metas, public.reglas_categoria, public.ajustes
+  to authenticated;
+grant select on public.v_saldos, public.v_resumen_mensual to authenticated;
