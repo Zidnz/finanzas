@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123d31">
+  <title>Finanzas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Finanzas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="auth" class="auth" hidden>
+    <div class="marca grande" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>Finanzas</h1>
+    <p class="nota">Tus cuentas, en un solo lugar.</p>
+    <form id="f-login" class="tarjeta formulario">
+      <label>Correo <input name="email" type="email" autocomplete="email" required></label>
+      <label>Contraseña <input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <button type="submit" class="boton primario">Entrar</button>
+      <button type="button" id="btn-registro" class="boton secundario">Crear cuenta</button>
+    </form>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="app" hidden>
+    <header class="encabezado">
+      <div class="marca" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="selector-mes">
+        <button id="mes-ant" class="icono" aria-label="Mes anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span id="mes-texto"></span>
+        <button id="mes-sig" class="icono" aria-label="Mes siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <h1 id="titulo-vista" hidden></h1>
+      <button id="btn-ir-ajustes" class="icono" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- ---------- Inicio ---------- -->
+      <section id="v-inicio" class="vista">
+        <article class="tarjeta hero">
+          <button id="btn-ocultar" class="icono ojo-hero" aria-label="Ocultar montos" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="ojo-abierto"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg viewBox="0 0 24 24" class="ojo-cerrado"><path d="M3 3l18 18M10.6 5.1A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+      </button>
+          <p class="saludo" id="saludo"></p>
+          <p class="fecha-hoy" id="fecha-hoy"></p>
+          <p class="frase" id="frase"></p>
+          <p class="etiqueta">Disponible hoy</p>
+          <p class="cifra-hero dinero" id="disponible">$0.00</p>
+          <p class="desglose" id="desglose-disponible"></p>
+          <div class="chips">
+            <div class="chip"><span>Balance del mes</span><strong id="balance-mes" class="dinero"></strong></div>
+            <div class="chip"><span>Tasa de ahorro</span><strong id="tasa-ahorro"></strong></div>
+            <div class="chip"><span>Rinde al mes</span><strong id="rinde-mes" class="dinero"></strong></div>
+            <div class="chip"><span>Proyección de gasto</span><strong id="chip-proyeccion" class="dinero"></strong></div>
+          </div>
+          <button class="boton cta-hero" id="btn-apartar-hero">Mover a ahorro o inversión</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-titulo">
+            <h2>Gasto acumulado</h2>
+            <span class="nota-titulo" id="comparativo"></span>
+          </div>
+          <div id="g-acumulado"></div>
+        </article>
+
+        <div class="rejilla-dos">
+          <article class="tarjeta">
+            <h2>Gasto por categoría</h2>
+            <div id="g-categorias"></div>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Ingresos y gastos, 6 meses</h2>
+            <div id="g-seis-meses"></div>
+          </article>
+        </div>
+
+        <article class="tarjeta">
+          <div class="tarjeta-titulo">
+            <h2>Ahorro del mes</h2>
+            <button class="enlace" id="btn-apartar">Apartar</button>
+          </div>
+          <p class="cifra-media"><span class="dinero" id="ahorro-mes"></span><span class="de-meta" id="de-meta"></span></p>
+          <div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barra-meta"><div id="progreso-meta"></div></div>
+          <p class="nota" id="texto-meta"></p>
+        </article>
+
+        <article class="tarjeta" id="tarjeta-metas-inicio">
+          <div class="tarjeta-titulo">
+            <h2>Tus metas</h2>
+            <button class="enlace" data-ir="metas">Ver metas</button>
+          </div>
+          <ul id="metas-inicio" class="metas-mini"></ul>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Resumen del mes</h2>
+          <dl class="resumen">
+            <div><dt>Ingresos</dt><dd id="r-ingresos" class="dinero ingreso"></dd></div>
+            <div><dt>Gastos</dt><dd id="r-gastos" class="dinero gasto"></dd></div>
+            <div class="sub"><dt>Fijos</dt><dd id="r-fijos" class="dinero"></dd></div>
+            <div class="sub"><dt>Variables</dt><dd id="r-variables" class="dinero"></dd></div>
+            <div><dt>Apartado a ahorro e inversión</dt><dd id="r-ahorro" class="dinero"></dd></div>
+          </dl>
+          <p class="nota" id="proyeccion"></p>
+        </article>
+
+        <article class="tarjeta sin-relleno">
+          <div class="tarjeta-titulo relleno">
+            <h2>Últimos movimientos</h2>
+            <button class="enlace" data-ir="movs">Ver todos</button>
+          </div>
+          <ul id="ultimos" class="lista"></ul>
+        </article>
+      </section>
+
+      <!-- ---------- Metas y simulador ---------- -->
+      <section id="v-metas" class="vista" hidden>
+        <div class="pestanas" role="tablist">
+          <button role="tab" data-panel="p-metas" class="activo">Metas</button>
+          <button role="tab" data-panel="p-simulador">Simular una compra</button>
+        </div>
+
+        <div id="p-metas" class="panel">
+          <div id="lista-metas"></div>
+          <article class="tarjeta">
+            <h2>Nueva meta</h2>
+            <form id="f-meta" class="formulario">
+              <label>¿Para qué ahorras? <input name="nombre" placeholder="Ej. PC nueva, fondo de emergencia" required maxlength="50"></label>
+              <div class="dos-columnas">
+                <label>Monto objetivo <input name="objetivo" inputmode="decimal" placeholder="0.00" required></label>
+                <label>Ya tengo <input name="inicial" inputmode="decimal" placeholder="0.00"></label>
+              </div>
+              <div class="dos-columnas">
+                <label>Fecha límite <input name="fecha" type="date"></label>
+                <label>¿Dónde lo guardas? <select name="cuenta"></select></label>
+              </div>
+              <p class="nota">La cuenta define el rendimiento con el que se calcula cuánto te falta.</p>
+              <button class="boton primario">Crear meta</button>
+            </form>
+          </article>
+        </div>
+
+        <div id="p-simulador" class="panel" hidden>
+          <article class="tarjeta">
+            <h2>¿Lo compro de contado o a meses?</h2>
+            <form id="f-sim" class="formulario">
+              <label>¿Qué quieres comprar? <input name="nombre" placeholder="Ej. PC" maxlength="50"></label>
+              <div class="dos-columnas">
+                <label>Precio de contado <input name="precio" inputmode="decimal" placeholder="0.00" required></label>
+                <label>Precio a meses <input name="precio_msi" inputmode="decimal" placeholder="Igual al de contado"></label>
+              </div>
+              <div class="dos-columnas">
+                <label>Ya tengo ahorrado <input name="ahorrado" inputmode="decimal" placeholder="0.00"></label>
+                <label>Puedo ahorrar al mes <input name="aporte" inputmode="decimal" placeholder="0.00"></label>
+              </div>
+              <div class="dos-columnas">
+                <label>Plazo a meses
+                  <select name="plazo">
+                    <option>3</option><option>6</option><option>9</option><option selected>12</option><option>18</option><option>24</option>
+                  </select>
+                </label>
+                <label>Rendimiento anual % <input name="tasa" inputmode="decimal" value="13"></label>
+              </div>
+              <label>Tasa de la tarjeta si NO es sin intereses (anual %, opcional) <input name="tasa_credito" inputmode="decimal" placeholder="Ej. 65"></label>
+              <button class="boton primario">Simular</button>
+            </form>
+          </article>
+          <div id="resultado-sim"></div>
+        </div>
+      </section>
+
+      <!-- ---------- Movimientos ---------- -->
+      <section id="v-movs" class="vista" hidden>
+        <input type="search" id="buscar" class="buscar" placeholder="Buscar por descripción, categoría o cuenta" autocomplete="off">
+        <div class="filtros" id="filtro-tipo" role="tablist">
+          <button data-tipo="" class="activo">Todos</button>
+          <button data-tipo="gasto">Gastos</button>
+          <button data-tipo="ingreso">Ingresos</button>
+          <button data-tipo="transferencia">Transferencias</button>
+        </div>
+        <p class="nota total-filtro" id="total-filtro"></p>
+        <div class="tarjeta sin-relleno"><ul id="lista-movs" class="lista"></ul></div>
+      </section>
+
+      <!-- ---------- Cuentas ---------- -->
+      <section id="v-cuentas" class="vista" hidden>
+        <article class="tarjeta patrimonio">
+          <p class="etiqueta">Patrimonio neto</p>
+          <p class="cifra-media dinero" id="patrimonio"></p>
+          <p class="nota">Todo lo que tienes menos lo que debes en tarjetas.</p>
+        </article>
+        <article class="tarjeta" id="tarjeta-rendimiento">
+          <div class="tarjeta-titulo"><h2>Rendimiento</h2><span class="nota-titulo">antes de impuestos</span></div>
+          <div id="rend-resumen"></div>
+          <div class="dos-columnas sim-rend">
+            <label>Aporte mensual <input id="rend-aporte" inputmode="decimal" placeholder="0.00"></label>
+            <label>Horizonte
+              <select id="rend-meses"><option value="6">6 meses</option><option value="12" selected>1 año</option><option value="24">2 años</option><option value="36">3 años</option></select>
+            </label>
+          </div>
+          <div id="g-rendimiento"></div>
+          <p class="nota" id="rend-nota"></p>
+        </article>
+        <div id="grupos-cuentas"></div>
+        <article class="tarjeta">
+          <h2>Nueva cuenta</h2>
+          <form id="f-cuenta" class="formulario">
+            <label>Plantilla
+              <select name="plantilla" id="plantilla-cuenta">
+                <option value="">Personalizada</option>
+                <option value="turbo">Nu Cajita Turbo (13%, hasta $25,000)</option>
+                <option value="nu247">Nu Cajita 24/7 (6.25%)</option>
+                <option value="congelada">Nu Cajita congelada 180 días (6.55%)</option>
+                <option value="nudebito">Nu cuenta de débito</option>
+              </select>
+            </label>
+            <p class="nota">Tasas anuales de Nu vigentes en diciembre de 2026. Cambian seguido: confírmalas en la app de Nu.</p>
+            <label>Nombre <input name="nombre" placeholder="Ej. Nu, Plata, Cajita" required maxlength="40"></label>
+            <div class="dos-columnas">
+              <label>Tipo
+                <select name="tipo">
+                  <option value="debito">Débito</option>
+                  <option value="credito">Crédito</option>
+                  <option value="efectivo">Efectivo</option>
+                  <option value="ahorro">Ahorro</option>
+                  <option value="inversion">Inversión</option>
+                </select>
+              </label>
+              <label>Saldo actual <input name="saldo" inputmode="decimal" placeholder="0.00"></label>
+            </div>
+            <div class="dos-columnas">
+              <label>Rendimiento anual % <input name="tasa" inputmode="decimal" placeholder="0"></label>
+              <label>Tope que rinde <input name="tope" inputmode="decimal" placeholder="Sin tope"></label>
+            </div>
+            <p class="nota">En una tarjeta de crédito escribe lo que debes; se guarda como negativo.</p>
+            <button class="boton primario">Agregar cuenta</button>
+          </form>
+        </article>
+      </section>
+
+      <!-- ---------- Ajustes ---------- -->
+      <section id="v-ajustes" class="vista" hidden>
+        <article class="tarjeta">
+          <h2>Perfil y meta</h2>
+          <form id="f-perfil" class="formulario">
+            <label>Tu nombre (para el saludo) <input name="nombre" maxlength="30" autocomplete="given-name"></label>
+            <label>Meta de ahorro mensual <input name="meta" inputmode="decimal" placeholder="0.00"></label>
+            <p class="nota" id="nota-meta"></p>
+            <button class="boton primario">Guardar</button>
+          </form>
+        </article>
+
+        <details class="tarjeta">
+          <summary>Categorías</summary>
+          <p class="nota">Marca como fijos los gastos que se repiten cada mes por un monto similar. Mejora la proyección.</p>
+          <ul id="lista-categorias" class="lista compacta"></ul>
+          <form id="f-categoria" class="formulario">
+            <div class="dos-columnas">
+              <input name="nombre" placeholder="Nueva categoría" required maxlength="40">
+              <select name="tipo">
+                <option value="gasto">Gasto</option>
+                <option value="ingreso">Ingreso</option>
+              </select>
+            </div>
+            <button class="boton secundario">Agregar categoría</button>
+          </form>
+        </details>
+
+        <details class="tarjeta">
+          <summary>Reglas de categorización</summary>
+          <p class="nota">Si la descripción de un movimiento importado contiene el texto, se le asigna la categoría.</p>
+          <ul id="lista-reglas" class="lista compacta"></ul>
+          <form id="f-regla" class="formulario">
+            <div class="dos-columnas">
+              <input name="patron" placeholder="Texto (ej. OXXO)" required>
+              <select name="categoria" required></select>
+            </div>
+            <button class="boton secundario">Agregar regla</button>
+          </form>
+        </details>
+
+        <details class="tarjeta">
+          <summary>Importar estado de cuenta (CSV)</summary>
+          <div class="formulario">
+            <label>Cuenta <select id="imp-cuenta"></select></label>
+            <label>Archivo <input type="file" id="imp-archivo" accept=".csv,text/csv,.txt"></label>
+            <div id="imp-mapeo" class="formulario" hidden>
+              <label class="casilla"><input type="checkbox" id="imp-encabezado" checked> La primera fila es encabezado</label>
+              <label>Columna fecha <select id="imp-col-fecha"></select></label>
+              <label>Columna descripción <select id="imp-col-desc"></select></label>
+              <label>Formato de montos
+                <select id="imp-modo">
+                  <option value="una">Una columna con signo (+ ingreso, - gasto)</option>
+                  <option value="dos">Dos columnas: cargo y abono</option>
+                </select>
+              </label>
+              <label id="campo-col-monto">Columna monto <select id="imp-col-monto"></select></label>
+              <label id="campo-invertir" class="casilla"><input type="checkbox" id="imp-invertir"> Invertir signo (positivos son gastos)</label>
+              <label id="campo-col-cargo" hidden>Columna cargo <select id="imp-col-cargo"></select></label>
+              <label id="campo-col-abono" hidden>Columna abono <select id="imp-col-abono"></select></label>
+              <button type="button" class="boton secundario" id="imp-previa">Vista previa</button>
+              <div id="imp-resultado"></div>
+              <button type="button" class="boton primario" id="imp-importar" hidden>Importar</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="acciones-ajustes">
+          <button type="button" class="boton secundario" id="btn-exportar">Exportar todo a CSV</button>
+          <button type="button" class="boton peligro" id="btn-salir">Cerrar sesión</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="acciones-rapidas" id="acciones-rapidas">
+      <button class="rapida gasto-btn" data-nuevo="gasto">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg> Gasto
+      </button>
+      <button class="rapida ingreso-btn" data-nuevo="ingreso">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Ingreso
+      </button>
+    </div>
+
+    <nav class="nav">
+      <button class="c-inicio activo" data-vista="inicio">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="c-movs" data-vista="movs">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Historial</span>
+      </button>
+      <button class="c-metas" data-vista="metas">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></svg>
+        <span>Metas</span>
+      </button>
+      <button class="c-cuentas" data-vista="cuentas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>
+        <span>Cuentas</span>
+      </button>
+      <button class="c-ajustes" data-vista="ajustes">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= HOJA: nuevo / editar movimiento ================= -->
+  <dialog id="hoja" class="hoja">
+    <form id="f-mov" class="formulario" method="dialog">
+      <div class="hoja-cabecera">
+        <span class="asa" aria-hidden="true"></span>
+        <h2 id="hoja-titulo">Nuevo movimiento</h2>
+        <button type="button" class="icono" id="btn-cerrar-hoja" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <input type="hidden" name="mov_id">
+      <div class="segmentado" role="radiogroup" aria-label="Tipo">
+        <label><input type="radio" name="tipo" value="gasto" checked><span>Gasto</span></label>
+        <label><input type="radio" name="tipo" value="ingreso"><span>Ingreso</span></label>
+        <label><input type="radio" name="tipo" value="transferencia"><span>Transferencia</span></label>
+      </div>
+      <label class="monto-grande">
+        <span class="sr">Monto</span>
+        <span class="moneda">$</span>
+        <input name="monto" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+      </label>
+      <div class="dos-columnas">
+        <label><span id="lbl-cuenta">Cuenta</span> <select name="cuenta" required></select></label>
+        <label id="campo-destino" hidden>Hacia <select name="destino"></select></label>
+        <label id="campo-categoria">Categoría <select name="categoria"></select></label>
+      </div>
+      <label id="campo-meta" hidden>Para la meta <select name="meta"></select></label>
+      <div class="dos-columnas">
+        <label>Fecha <input name="fecha" type="date" required></label>
+        <label>Descripción <input name="descripcion" maxlength="200" autocomplete="off" placeholder="Opcional"></label>
+      </div>
+      <button type="submit" class="boton primario" id="btn-guardar">Guardar</button>
+      <button type="button" class="boton peligro" id="btn-borrar" hidden>Borrar movimiento</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
