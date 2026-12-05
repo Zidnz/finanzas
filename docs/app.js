@@ -109,6 +109,8 @@ function traducirError(e) {
   if (e.code === '23505') return 'Ya existe un registro con ese nombre.';
   if (/Invalid login/i.test(m)) return 'Correo o contraseña incorrectos.';
   if (/Email not confirmed/i.test(m)) return 'Confirma tu correo antes de entrar.';
+  if (/rate limit/i.test(m)) return 'Supabase limita los correos de confirmación por hora. Revisa tu bandeja (y spam) o espera e intenta más tarde.';
+  if (/already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Usa Entrar.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Sin conexión. Intenta de nuevo.';
   return m;
 }
