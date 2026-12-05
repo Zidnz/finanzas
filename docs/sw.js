@@ -1,6 +1,6 @@
 // Service worker: guarda la "cascara" de la app para que abra rapido e instalable.
 // Los datos siempre vienen de Supabase (no se cachean).
-const CACHE = 'finanzas-v4';
+const CACHE = 'finanzas-v5';
 const SHELL = [
   './',
   './index.html',

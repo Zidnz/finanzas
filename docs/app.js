@@ -45,7 +45,7 @@ const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const esAhorro = (tipo) => tipo === 'ahorro' || tipo === 'inversion';
 
 const estado = {
-  usuarioId: null,
+  usuarioId: undefined,   // undefined = aun no sabemos; null = sin sesion
   mes: hoyISO().slice(0, 7),
   vista: 'inicio',
   ajustes: null,
@@ -139,8 +139,9 @@ $('#btn-ocultar').addEventListener('click', () => {
 // ================================================================ autenticacion
 sb.auth.onAuthStateChange((_evento, session) => {
   const id = session?.user?.id ?? null;
-  if (id === estado.usuarioId) return;
+  if (id === estado.usuarioId) return;   // ignora refrescos de token
   estado.usuarioId = id;
+  $('#cargando')?.remove();
   $('#auth').hidden = !!id;
   $('#app').hidden = !id;
   if (id) setTimeout(cargarTodo, 0);   // no llamar a Supabase dentro del callback

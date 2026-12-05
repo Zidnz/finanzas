@@ -17,6 +17,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <p id="cargando" class="cargando" role="status">Cargando…</p>
+  <script>
+    // Si el módulo principal no carga (sin conexión, CDN caído), no dejar la pantalla en blanco
+    setTimeout(function () {
+      var c = document.getElementById('cargando');
+      if (c) c.textContent = 'No se pudo cargar la app. Revisa tu conexión y vuelve a abrirla.';
+    }, 10000);
+  </script>
 
   <!-- ================= LOGIN ================= -->
   <section id="auth" class="auth" hidden>

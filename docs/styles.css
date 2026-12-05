@@ -392,3 +392,5 @@ details.tarjeta[open] summary { margin-bottom: .6rem; }
 @media (prefers-reduced-motion: reduce) {
   *, .hoja[open] { animation: none !important; transition: none !important; }
 }
+
+.cargando { min-height: 100dvh; display: grid; place-items: center; margin: 0; padding: 2rem; text-align: center; color: var(--suave); font-weight: 700; }
